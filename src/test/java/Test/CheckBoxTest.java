@@ -22,7 +22,6 @@ public class CheckBoxTest extends BaseTest {
         driver.manage().deleteAllCookies();
     }
 
-    // 1. Klikne i čekira samo Home
     @Test(priority = 1)
     public void userCanSelectHomeFolder() {
         checkBoxPage.clickOnCheckBoxByName("Home");
@@ -31,7 +30,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("home"));
     }
 
-    // 2. Otvori Home i čekira Desktop
     @Test(priority = 2)
     public void userCanSelectDesktopFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -41,7 +39,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("desktop"));
     }
 
-    // 3. Otvori Home i čekira Documents
     @Test(priority = 3)
     public void userCanSelectDocumentsFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -51,7 +48,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("documents"));
     }
 
-    // 4. Otvori Home -> Documents i čekira WorkSpace
     @Test(priority = 4)
     public void userCanSelectWorkSpaceFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -62,7 +58,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("workspace"));
     }
 
-    // 5. Otvori Home -> Documents i čekira Office
     @Test(priority = 5)
     public void userCanSelectOfficeFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -73,7 +68,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("office"));
     }
 
-    // 6. Otvori Home i čekira Downloads
     @Test(priority = 6)
     public void userCanSelectDownloadsFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -83,7 +77,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(checkBoxPage.resultText().contains("downloads"));
     }
 
-    // 7. Odštikliranje (Uncheck) - poruka rezultata treba da nestane
     @Test(priority = 7)
     public void userCanUncheckHomeFolder() {
         checkBoxPage.clickOnCheckBoxByName("Home");
@@ -93,7 +86,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertEquals(driver.findElements(org.openqa.selenium.By.id("result")).size(), 0);
     }
 
-    // 8. Izbor samo jednog krajnjeg fajla (npr. React u WorkSpace-u)
     @Test(priority = 8)
     public void userCanSelectSingleLeafItem() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -106,7 +98,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertFalse(checkBoxPage.resultText().contains("veu"));
     }
 
-    // 9. Provera poluštrikliranog (indeterminate) stanja roditelja
     @Test(priority = 9)
     public void parentShowsIndeterminateStateWhenOneChildIsSelected() {
         checkBoxPage.clickOnSwitcherByName("Home");
@@ -117,7 +108,6 @@ public class CheckBoxTest extends BaseTest {
         Assert.assertTrue(homeCheckboxClass.contains("rc-tree-checkbox-indeterminate"));
     }
 
-    // 10. Zatvaranje (Collapse) otvorenog foldera
     @Test(priority = 10)
     public void userCanCollapseOpenedFolder() {
         checkBoxPage.clickOnSwitcherByName("Home");
