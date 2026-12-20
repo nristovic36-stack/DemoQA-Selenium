@@ -1,23 +1,16 @@
 package Pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+import java.util.List;
 
 public class WebTablesPage {
 
     WebDriver driver;
-    WebElement addButton;
-    WebElement firstNameField;
-    WebElement lastNameField;
-    WebElement emailField;
-    WebElement ageField;
-    WebElement salaryField;
-    WebElement departmentField;
-    WebElement submitButton;
-    WebElement searchBox;
-    WebElement tableBody;
-    WebElement deleteRecordButton;
 
     public WebTablesPage(WebDriver driver) {
         this.driver = driver;
@@ -60,14 +53,16 @@ public class WebTablesPage {
     }
 
     public WebElement getTableBody() {
-        return driver.findElement(By.className("rt-tbody"));
+        return driver.findElement(By.tagName("tbody"));
     }
 
     public WebElement getDeleteRecordButton() {
         return driver.findElement(By.cssSelector("span[title='Delete']"));
     }
 
-    //-----------------------
+    public List<WebElement> getRows() {
+        return driver.findElements(By.cssSelector("tbody tr"));
+    }
 
     public void clickOnAddButton() {
         getAddButton().click();
@@ -89,16 +84,41 @@ public class WebTablesPage {
     }
 
     public void clickOnSubmitButton() {
-        getSubmitButton().click();
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", getSubmitButton());
     }
 
     public void inputSearchBox(String text) {
+        getSearchBox().click();
         getSearchBox().clear();
         getSearchBox().sendKeys(text);
     }
 
     public void clickOnDeleteButton() {
         getDeleteRecordButton().click();
+    }
+
+    public void editUserByText(String userText) {
+        Actions actions = new Actions(driver);
+        for (WebElement row : getRows()) {
+            if (row.getText().contains(userText)) {
+                WebElement editBtn = row.findElement(By.cssSelector("span[title='Edit']"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", editBtn);
+                actions.moveToElement(editBtn).click().perform();
+                break;
+            }
+        }
+    }
+
+    public void deleteUserByText(String userText) {
+        Actions actions = new Actions(driver);
+        for (WebElement row : getRows()) {
+            if (row.getText().contains(userText)) {
+                WebElement deleteBtn = row.findElement(By.cssSelector("span[title='Delete']"));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", deleteBtn);
+                actions.moveToElement(deleteBtn).click().perform();
+                break;
+            }
+        }
     }
 
     public String tableText() {

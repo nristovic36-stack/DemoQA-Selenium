@@ -1,15 +1,13 @@
 package Pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 public class UploadDownloadPage {
 
     WebDriver driver;
-    WebElement downloadButton;
-    WebElement uploadInput;
-    WebElement uploadedFilePath;
 
     public UploadDownloadPage(WebDriver driver) {
         this.driver = driver;
@@ -19,7 +17,7 @@ public class UploadDownloadPage {
         return driver.findElement(By.id("downloadButton"));
     }
 
-    public WebElement getUploadInput() {
+    public WebElement getUploadFileInput() {
         return driver.findElement(By.id("uploadFile"));
     }
 
@@ -30,11 +28,11 @@ public class UploadDownloadPage {
     //-----------------------
 
     public void clickOnDownloadButton() {
-        getDownloadButton().click();
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", getDownloadButton());
     }
 
     public void uploadFile(String filePath) {
-        getUploadInput().sendKeys(filePath);
+        getUploadFileInput().sendKeys(filePath);
     }
 
     public String uploadedFilePathText() {

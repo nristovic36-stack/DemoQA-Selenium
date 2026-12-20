@@ -8,12 +8,6 @@ import org.openqa.selenium.WebElement;
 public class ButtonsPage {
 
     WebDriver driver;
-    WebElement doubleClickButton;
-    WebElement rightClickButton;
-    WebElement dynamicClickButton;
-    WebElement doubleClickMessage;
-    WebElement rightClickMessage;
-    WebElement dynamicClickMessage;
 
     public ButtonsPage(WebDriver driver) {
         this.driver = driver;

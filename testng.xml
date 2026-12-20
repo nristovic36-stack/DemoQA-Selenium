@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="DemoQA Elements Suite" verbose="1">
+    <test name="Elements Tests">
+        <classes>
+            <class name="Test.TextBoxTest"/>
+            <class name="Test.CheckBoxTest"/>
+            <class name="Test.RadioButtonTest"/>
+            <class name="Test.WebTablesTest"/>
+            <class name="Test.ButtonsTest"/>
+            <class name="Test.LinksTest"/>
+            <class name="Test.BrokenLinksTest"/>
+            <class name="Test.UploadDownloadTest"/>
+            <class name="Test.DynamicPropertiesTest"/>
+        </classes>
+    </test>
+</suite>

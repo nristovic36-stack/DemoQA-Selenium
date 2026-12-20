@@ -7,10 +7,6 @@ import org.openqa.selenium.WebElement;
 public class BrokenLinksPage {
 
     WebDriver driver;
-    WebElement validImage;
-    WebElement brokenImage;
-    WebElement validLink;
-    WebElement brokenLink;
 
     public BrokenLinksPage(WebDriver driver) {
         this.driver = driver;

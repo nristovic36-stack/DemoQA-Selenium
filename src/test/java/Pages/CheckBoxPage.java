@@ -10,10 +10,7 @@ import java.util.List;
 public class CheckBoxPage {
 
     WebDriver driver;
-    List<WebElement> switchers;
-    List<WebElement> checkBoxes;
-    List<WebElement> treeTitles;
-    WebElement resultMessage;
+
 
     public CheckBoxPage(WebDriver driver) {
         this.driver = driver;

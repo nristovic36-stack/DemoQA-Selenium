@@ -7,9 +7,7 @@ import org.openqa.selenium.WebElement;
 public class LinksPage {
 
     WebDriver driver;
-    WebElement homeLink;
-    WebElement createdApiLink;
-    WebElement linkResponseMessage;
+
 
     public LinksPage(WebDriver driver) {
         this.driver = driver;

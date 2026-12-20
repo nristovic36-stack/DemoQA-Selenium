@@ -7,10 +7,7 @@ import org.openqa.selenium.WebElement;
 public class RadioButtonPage {
 
     WebDriver driver;
-    WebElement yesRadioButton;
-    WebElement impressiveRadioButton;
-    WebElement noRadioInput;
-    WebElement successMessage;
+
 
     public RadioButtonPage(WebDriver driver) {
         this.driver = driver;

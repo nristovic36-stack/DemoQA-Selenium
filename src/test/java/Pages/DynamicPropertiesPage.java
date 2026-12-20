@@ -7,9 +7,6 @@ import org.openqa.selenium.WebElement;
 public class DynamicPropertiesPage {
 
     WebDriver driver;
-    WebElement enableAfterButton;
-    WebElement colorChangeButton;
-    WebElement visibleAfterButton;
 
     public DynamicPropertiesPage(WebDriver driver) {
         this.driver = driver;

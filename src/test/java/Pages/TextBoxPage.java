@@ -8,12 +8,7 @@ import org.openqa.selenium.WebElement;
 public class TextBoxPage {
 
     WebDriver driver;
-    WebElement fullNameField;
-    WebElement emailField;
-    WebElement currentAddressField;
-    WebElement permanentAddressField;
-    WebElement submitButton;
-    WebElement outputBox;
+
 
     public TextBoxPage(WebDriver driver) {
         this.driver = driver;

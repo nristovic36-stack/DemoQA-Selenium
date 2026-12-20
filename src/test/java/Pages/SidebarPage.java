@@ -10,8 +10,7 @@ import java.util.List;
 public class SidebarPage {
 
     WebDriver driver;
-    List<WebElement> headerTexts;
-    List<WebElement> expandedMenuItems;
+
 
     public SidebarPage(WebDriver driver) {
         this.driver = driver;
