@@ -27,6 +27,7 @@ public class BaseTest {
     public BrokenLinksPage brokenLinksPage;
     public UploadDownloadPage uploadDownloadPage;
     public DynamicPropertiesPage dynamicPropertiesPage;
+    public PracticeFormPage practiceFormPage;
 
     @BeforeClass
     public void setUp() {
@@ -48,6 +49,7 @@ public class BaseTest {
         brokenLinksPage = new BrokenLinksPage(driver);
         uploadDownloadPage = new UploadDownloadPage(driver);
         dynamicPropertiesPage = new DynamicPropertiesPage(driver);
+        practiceFormPage = new PracticeFormPage(driver);
     }
 
     public void scrollToElement(WebElement element) {
