@@ -28,6 +28,11 @@ public class BaseTest {
     public UploadDownloadPage uploadDownloadPage;
     public DynamicPropertiesPage dynamicPropertiesPage;
     public PracticeFormPage practiceFormPage;
+    public BrowserWindowsPage browserWindowsPage;
+    public AlertsPage alertsPage;
+    public FramesPage framesPage;
+    public NestedFramesPage nestedFramesPage;
+    public ModalDialogsPage modalDialogsPage;
 
     @BeforeClass
     public void setUp() {
@@ -50,6 +55,11 @@ public class BaseTest {
         uploadDownloadPage = new UploadDownloadPage(driver);
         dynamicPropertiesPage = new DynamicPropertiesPage(driver);
         practiceFormPage = new PracticeFormPage(driver);
+        browserWindowsPage = new BrowserWindowsPage(driver);
+        alertsPage = new AlertsPage(driver);
+        framesPage = new FramesPage(driver);
+        nestedFramesPage = new NestedFramesPage(driver);
+        modalDialogsPage = new ModalDialogsPage(driver);
     }
 
     public void scrollToElement(WebElement element) {
