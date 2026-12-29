@@ -13,7 +13,7 @@ public class TextBoxPage {
         this.driver = driver;
     }
 
-    // Page elements
+
     public WebElement getFullNameField() {
         return driver.findElement(By.id("userName"));
     }
@@ -40,46 +40,34 @@ public class TextBoxPage {
 
     //-----------------------
 
-    // Input full name
     public void inputFullName(String fullName) {
         getFullNameField().clear();
         getFullNameField().sendKeys(fullName);
     }
 
-    // Input email address
     public void inputEmail(String email) {
         getEmailField().clear();
         getEmailField().sendKeys(email);
     }
 
-    // Input current address
     public void inputCurrentAddress(String address) {
         getCurrentAddressField().clear();
         getCurrentAddressField().sendKeys(address);
     }
 
-    // Input permanent address
     public void inputPermanentAddress(String address) {
         getPermanentAddressField().clear();
         getPermanentAddressField().sendKeys(address);
     }
 
-    // Scroll to submit button and click it
     public void clickOnSubmitButton() {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getSubmitButton());
         getSubmitButton().click();
     }
 
-    // Get submitted output text
     public String outputText() {
         return getOutputBox().getText();
     }
-
-
-
-
-
-
 
 
 }

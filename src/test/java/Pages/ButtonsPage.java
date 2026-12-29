@@ -13,7 +13,7 @@ public class ButtonsPage {
         this.driver = driver;
     }
 
-    // Page elements
+
     public WebElement getDoubleClickButton() {
         return driver.findElement(By.id("doubleClickBtn"));
     }
@@ -40,23 +40,19 @@ public class ButtonsPage {
 
     //-----------------------
 
-    // Perform double click on the button
     public void performDoubleClick() {
         Actions actions = new Actions(driver);
         actions.doubleClick(getDoubleClickButton()).perform();
     }
 
-    // Perform right click on the button
     public void performRightClick() {
         Actions actions = new Actions(driver);
         actions.contextClick(getRightClickButton()).perform();
     }
 
-    // Perform regular click on the dynamic button
     public void clickOnDynamicButton() {
         getDynamicClickButton().click();
     }
-
 
 
 }

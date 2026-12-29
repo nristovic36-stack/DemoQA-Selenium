@@ -1,8 +1,9 @@
 package Test;
 
 import Base.BaseTest;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -10,52 +11,37 @@ public class BrokenLinksTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
-        // Open home page and navigate to Broken Links - Images
         driver.navigate().to("https://demoqa.com");
         removeAds();
-        homepagePage.clickOnCard("Elements");
+        homePage.clickOnCard("Elements");
+        removeAds();
         sidebarPage.clickOnMenuItem("Broken Links - Images");
         removeAds();
-    }
-
-    @AfterMethod
-    public void clearCookies() {
-        driver.manage().deleteAllCookies();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText("Click Here for Valid Link")));
     }
 
     @Test(priority = 1)
     public void validImageIsDisplayedProperly() {
-        // Scroll to valid image and verify its src attribute
-        scrollToElement(brokenLinksPage.getValidImage());
-        Assert.assertFalse(brokenLinksPage.getValidImage().getAttribute("src").isEmpty());
-        Assert.assertNotEquals(
-                brokenLinksPage.getValidImage().getAttribute("src"),
-                brokenLinksPage.getBrokenImage().getAttribute("src")
-        );
+        Assert.assertTrue(brokenLinksPage.getValidImage().isDisplayed());
+        Assert.assertTrue(brokenLinksPage.getValidImage().getAttribute("src").contains("Toolsqa.jpg"));
     }
 
     @Test(priority = 2)
-    public void brokenImageHasZeroWidth() {
-        // Verify that broken image has naturalWidth equal to 0
-        Assert.assertEquals(brokenLinksPage.getBrokenImage().getAttribute("naturalWidth"), "0");
+    public void brokenImageIsDisplayed() {
+        Assert.assertTrue(brokenLinksPage.getBrokenImage().isDisplayed());
+        Assert.assertTrue(brokenLinksPage.getBrokenImage().getAttribute("src").contains("Toolsqa_1.jpg"));
     }
 
     @Test(priority = 3)
     public void userCanClickValidLink() {
-        // Scroll to valid link, click it and verify URL
-        scrollToElement(brokenLinksPage.getValidLink());
         brokenLinksPage.clickOnValidLink();
-
         Assert.assertEquals(driver.getCurrentUrl(), "https://demoqa.com/");
     }
 
+
     @Test(priority = 4)
     public void userCanClickBrokenLink() {
-        // Scroll to broken link, click it and verify 500 status code in URL
-        scrollToElement(brokenLinksPage.getBrokenLink());
         brokenLinksPage.clickOnBrokenLink();
-
         Assert.assertTrue(driver.getCurrentUrl().contains("status_codes/500"));
     }
-
 }

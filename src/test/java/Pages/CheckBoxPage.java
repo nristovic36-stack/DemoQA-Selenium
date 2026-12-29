@@ -15,7 +15,7 @@ public class CheckBoxPage {
         this.driver = driver;
     }
 
-    // Page elements
+
     public List<WebElement> getSwitchers() {
         return driver.findElements(By.className("rc-tree-switcher"));
     }
@@ -34,7 +34,6 @@ public class CheckBoxPage {
 
     //-----------------------
 
-    // Expand or collapse folder arrow by its name
     public void clickOnSwitcherByName(String name) {
         for (int i = 0; i < getTreeTitles().size(); i++) {
             if (getTreeTitles().get(i).getText().trim().equals(name)) {
@@ -46,7 +45,6 @@ public class CheckBoxPage {
         }
     }
 
-    // Select or uncheck checkbox by folder or file name
     public void clickOnCheckBoxByName(String name) {
         for (int i = 0; i < getTreeTitles().size(); i++) {
             if (getTreeTitles().get(i).getText().trim().equals(name)) {
@@ -58,11 +56,9 @@ public class CheckBoxPage {
         }
     }
 
-    // Get text from the result message
     public String resultText() {
         return getResultMessage().getText();
     }
-
 
 
 }

@@ -7,22 +7,21 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
-public class HomepagePage {
+public class HomePage {
 
     WebDriver driver;
 
-    public HomepagePage(WebDriver driver) {
+    public HomePage(WebDriver driver) {
         this.driver = driver;
     }
 
-    // Page elements
+
     public List<WebElement> getCards() {
         return driver.findElements(By.className("card-body"));
     }
 
     //-----------------------
 
-    // Scroll to category card and click on it by name
     public void clickOnCard(String cardName) {
         for (int i = 0; i < getCards().size(); i++) {
             if (getCards().get(i).getText().trim().equals(cardName)) {
@@ -32,9 +31,6 @@ public class HomepagePage {
             }
         }
     }
-
-
-
 
 
 }

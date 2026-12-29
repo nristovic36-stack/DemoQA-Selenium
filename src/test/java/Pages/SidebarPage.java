@@ -15,7 +15,7 @@ public class SidebarPage {
         this.driver = driver;
     }
 
-    // Page elements
+
     public List<WebElement> getHeaderTexts() {
         return driver.findElements(By.className("header-text"));
     }
@@ -26,28 +26,25 @@ public class SidebarPage {
 
     //-----------------------
 
-    // Scroll to main sidebar category and click on it
     public void clickOnHeader(String headerName) {
         for (int i = 0; i < getHeaderTexts().size(); i++) {
-            if (getHeaderTexts().get(i).getText().trim().equals(headerName)) {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getHeaderTexts().get(i));
+            if (getHeaderTexts().get(i).getText().equals(headerName)) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", getHeaderTexts().get(i));
                 getHeaderTexts().get(i).click();
                 break;
             }
         }
     }
 
-    // Scroll to sidebar sub-item and click on it
     public void clickOnMenuItem(String itemName) {
         for (int i = 0; i < getExpandedMenuItems().size(); i++) {
-            if (getExpandedMenuItems().get(i).getText().trim().equals(itemName)) {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getExpandedMenuItems().get(i));
+            if (getExpandedMenuItems().get(i).getText().equals(itemName)) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", getExpandedMenuItems().get(i));
                 getExpandedMenuItems().get(i).click();
                 break;
             }
         }
     }
-
 
 
 }

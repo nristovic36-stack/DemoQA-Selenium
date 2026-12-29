@@ -12,7 +12,7 @@ public class RadioButtonPage {
         this.driver = driver;
     }
 
-    // Page elements
+
     public WebElement getYesRadioButton() {
         return driver.findElement(By.cssSelector("label[for='yesRadio']"));
     }
@@ -35,22 +35,18 @@ public class RadioButtonPage {
 
     //-----------------------
 
-    // Click on Yes radio button
     public void clickOnYesRadioButton() {
         getYesRadioButton().click();
     }
 
-    // Click on Impressive radio button
     public void clickOnImpressiveRadioButton() {
         getImpressiveRadioButton().click();
     }
 
-    // Get selected radio button text
     public String successText() {
         return getSuccessMessage().getText();
     }
 
-    // Click on disabled No radio button
     public void clickOnNoRadioButton() {
         getNoRadioLabel().click();
     }

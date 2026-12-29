@@ -1,7 +1,7 @@
 package Base;
 
 import Pages.*;
-import io.github.bonigarcia.wdm.WebDriverManager;
+import net.datafaker.Faker;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -16,7 +16,9 @@ public class BaseTest {
 
     public WebDriver driver;
     public WebDriverWait wait;
-    public HomepagePage homepagePage;
+    public Faker faker;
+
+    public HomePage homePage;
     public SidebarPage sidebarPage;
     public TextBoxPage textBoxPage;
     public CheckBoxPage checkBoxPage;
@@ -27,23 +29,16 @@ public class BaseTest {
     public BrokenLinksPage brokenLinksPage;
     public UploadDownloadPage uploadDownloadPage;
     public DynamicPropertiesPage dynamicPropertiesPage;
-    public PracticeFormPage practiceFormPage;
-    public BrowserWindowsPage browserWindowsPage;
-    public AlertsPage alertsPage;
-    public FramesPage framesPage;
-    public NestedFramesPage nestedFramesPage;
-    public ModalDialogsPage modalDialogsPage;
 
     @BeforeClass
     public void setUp() {
-        WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.navigate().to("https://demoqa.com");
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        faker = new Faker();
 
-        homepagePage = new HomepagePage(driver);
+        homePage = new HomePage(driver);
         sidebarPage = new SidebarPage(driver);
         textBoxPage = new TextBoxPage(driver);
         checkBoxPage = new CheckBoxPage(driver);
@@ -54,12 +49,6 @@ public class BaseTest {
         brokenLinksPage = new BrokenLinksPage(driver);
         uploadDownloadPage = new UploadDownloadPage(driver);
         dynamicPropertiesPage = new DynamicPropertiesPage(driver);
-        practiceFormPage = new PracticeFormPage(driver);
-        browserWindowsPage = new BrowserWindowsPage(driver);
-        alertsPage = new AlertsPage(driver);
-        framesPage = new FramesPage(driver);
-        nestedFramesPage = new NestedFramesPage(driver);
-        modalDialogsPage = new ModalDialogsPage(driver);
     }
 
     public void scrollToElement(WebElement element) {
@@ -67,18 +56,17 @@ public class BaseTest {
     }
 
     public void removeAds() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript(
-                "var footer = document.querySelector('footer'); if (footer) footer.style.display='none';" +
-                        "var fixedban = document.getElementById('fixedban'); if (fixedban) fixedban.style.display='none';"
+        ((JavascriptExecutor) driver).executeScript(
+                "var ad = document.getElementById('fixedban'); if(ad) ad.remove();" +
+                        "var footer = document.querySelector('footer'); if(footer) footer.remove();" +
+                        "window.scrollTo(0, 0);"
         );
     }
 
     @AfterClass
     public void tearDown() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
-
-
-
 }
