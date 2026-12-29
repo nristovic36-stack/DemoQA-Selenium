@@ -13,10 +13,7 @@ public class WebTablesTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
-        driver.navigate().to("https://demoqa.com");
-        removeAds();
-        homePage.clickOnCard("Elements");
-        sidebarPage.clickOnMenuItem("Web Tables");
+        driver.navigate().to("https://demoqa.com/webtables");
         removeAds();
 
         firstName = faker.name().firstName();
@@ -27,16 +24,12 @@ public class WebTablesTest extends BaseTest {
         department = faker.job().field();
     }
 
-    public void addRecord(String firstName, String lastName, String email, String age, String salary, String department) {
-        webTablesPage.clickOnAddButton();
-        webTablesPage.inputRegistrationForm(firstName, lastName, email, age, salary, department);
-        webTablesPage.clickOnSubmitButton();
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("submit")));
-    }
-
     @Test(priority = 1)
     public void userCanAddOneRecord() {
-        addRecord(firstName, lastName, email, age, salary, department);
+        webTablesPage.clickOnAddButton();
+        webTablesPage.fillRegistrationForm(firstName, lastName, email, age, salary, department);
+        webTablesPage.clickOnSubmitButton();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("submit")));
 
         Assert.assertTrue(webTablesPage.tableText().contains(firstName));
         Assert.assertTrue(webTablesPage.tableText().contains(lastName));
@@ -45,7 +38,11 @@ public class WebTablesTest extends BaseTest {
 
     @Test(priority = 2)
     public void userCanSearchRecordByFirstName() {
-        addRecord(firstName, lastName, email, age, salary, department);
+        webTablesPage.clickOnAddButton();
+        webTablesPage.fillRegistrationForm(firstName, lastName, email, age, salary, department);
+        webTablesPage.clickOnSubmitButton();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("submit")));
+
         webTablesPage.inputSearchBox(firstName);
 
         Assert.assertTrue(webTablesPage.tableText().contains(firstName));
@@ -62,7 +59,7 @@ public class WebTablesTest extends BaseTest {
         String updatedDepartment = faker.job().field();
 
         webTablesPage.editUserByText("Cierra");
-        webTablesPage.inputRegistrationForm(updatedFirstName, updatedLastName, updatedEmail, updatedAge, updatedSalary, updatedDepartment);
+        webTablesPage.fillRegistrationForm(updatedFirstName, updatedLastName, updatedEmail, updatedAge, updatedSalary, updatedDepartment);
         webTablesPage.clickOnSubmitButton();
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("submit")));
 
@@ -84,15 +81,16 @@ public class WebTablesTest extends BaseTest {
         webTablesPage.clickOnAddButton();
         webTablesPage.clickOnSubmitButton();
 
-        Assert.assertTrue(webTablesPage.getSubmitButton().isDisplayed());
+        Assert.assertTrue(webTablesPage.getRegistrationFormModal().isDisplayed());
     }
 
     @Test(priority = 6)
     public void userCannotAddRecordWithInvalidEmail() {
         webTablesPage.clickOnAddButton();
-        webTablesPage.inputRegistrationForm(firstName, lastName, "marko.com", age, salary, department);
+        webTablesPage.fillRegistrationForm(firstName, lastName, "marko.com", age, salary, department);
         webTablesPage.clickOnSubmitButton();
 
-        Assert.assertTrue(webTablesPage.getSubmitButton().isDisplayed());
+        Assert.assertTrue(webTablesPage.getRegistrationFormModal().isDisplayed());
+        Assert.assertFalse(webTablesPage.tableText().contains(firstName));
     }
 }

@@ -1,7 +1,6 @@
 package Pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
@@ -15,9 +14,12 @@ public class WebTablesPage {
         this.driver = driver;
     }
 
-
     public WebElement getAddButton() {
         return driver.findElement(By.id("addNewRecordButton"));
+    }
+
+    public WebElement getRegistrationFormModal() {
+        return driver.findElement(By.id("registration-form-modal"));
     }
 
     public WebElement getFirstNameField() {
@@ -70,24 +72,47 @@ public class WebTablesPage {
         getAddButton().click();
     }
 
-
-    public void inputRegistrationForm(String firstName, String lastName, String email, String age, String salary, String department) {
+    public void inputFirstName(String firstName) {
         getFirstNameField().clear();
         getFirstNameField().sendKeys(firstName);
+    }
+
+    public void inputLastName(String lastName) {
         getLastNameField().clear();
         getLastNameField().sendKeys(lastName);
+    }
+
+    public void inputEmail(String email) {
         getEmailField().clear();
         getEmailField().sendKeys(email);
+    }
+
+    public void inputAge(String age) {
         getAgeField().clear();
         getAgeField().sendKeys(age);
+    }
+
+    public void inputSalary(String salary) {
         getSalaryField().clear();
         getSalaryField().sendKeys(salary);
+    }
+
+    public void inputDepartment(String department) {
         getDepartmentField().clear();
         getDepartmentField().sendKeys(department);
     }
 
     public void clickOnSubmitButton() {
         getSubmitButton().click();
+    }
+
+    public void fillRegistrationForm(String firstName, String lastName, String email, String age, String salary, String department) {
+        inputFirstName(firstName);
+        inputLastName(lastName);
+        inputEmail(email);
+        inputAge(age);
+        inputSalary(salary);
+        inputDepartment(department);
     }
 
     public void inputSearchBox(String text) {
@@ -103,9 +128,7 @@ public class WebTablesPage {
     public void editUserByText(String userText) {
         for (int i = 0; i < getRows().size(); i++) {
             if (getRows().get(i).getText().contains(userText)) {
-                WebElement editBtn = getRows().get(i).findElement(By.cssSelector("span[title='Edit']"));
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", editBtn);
-                editBtn.click();
+                getRows().get(i).findElement(By.cssSelector("span[title='Edit']")).click();
                 break;
             }
         }
@@ -114,9 +137,7 @@ public class WebTablesPage {
     public void deleteUserByText(String userText) {
         for (int i = 0; i < getRows().size(); i++) {
             if (getRows().get(i).getText().contains(userText)) {
-                WebElement deleteBtn = getRows().get(i).findElement(By.cssSelector("span[title='Delete']"));
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", deleteBtn);
-                deleteBtn.click();
+                getRows().get(i).findElement(By.cssSelector("span[title='Delete']")).click();
                 break;
             }
         }
@@ -125,8 +146,4 @@ public class WebTablesPage {
     public String tableText() {
         return getTableBody().getText();
     }
-
-
-
-
 }
