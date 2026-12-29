@@ -16,7 +16,7 @@ public class PracticeFormPage {
         this.driver = driver;
     }
 
-    // Text input fields
+    // Page elements
     public WebElement getFirstNameField() {
         return driver.findElement(By.id("firstName"));
     }
@@ -37,12 +37,10 @@ public class PracticeFormPage {
         return driver.findElement(By.id("currentAddress"));
     }
 
-    // Gender radio buttons
     public List<WebElement> getGenderRadioButtons() {
         return driver.findElements(By.cssSelector("#genterWrapper label"));
     }
 
-    // Date of birth picker elements
     public WebElement getDateOfBirthInput() {
         return driver.findElement(By.id("dateOfBirthInput"));
     }
@@ -59,7 +57,6 @@ public class PracticeFormPage {
         return driver.findElements(By.cssSelector(".react-datepicker__day:not(.react-datepicker__day--outside-month)"));
     }
 
-    // Subjects auto-complete elements
     public WebElement getSubjectsInput() {
         return driver.findElement(By.id("subjectsInput"));
     }
@@ -68,17 +65,14 @@ public class PracticeFormPage {
         return driver.findElement(By.cssSelector(".subjects-auto-complete__option"));
     }
 
-    // Hobbies checkboxes
     public List<WebElement> getHobbiesCheckboxes() {
         return driver.findElements(By.cssSelector("#hobbiesWrapper label"));
     }
 
-    // File upload input
     public WebElement getUploadPictureInput() {
         return driver.findElement(By.id("uploadPicture"));
     }
 
-    // State and City dropdown elements
     public WebElement getStateDropdown() {
         return driver.findElement(By.id("state"));
     }
@@ -95,7 +89,6 @@ public class PracticeFormPage {
         return driver.findElement(By.id("react-select-4-input"));
     }
 
-    // Submit button and confirmation modal elements
     public WebElement getSubmitButton() {
         return driver.findElement(By.id("submit"));
     }
@@ -110,44 +103,48 @@ public class PracticeFormPage {
 
     //-----------------------
 
-    // Actions for basic text fields
+    // Input first name
     public void inputFirstName(String firstName) {
         getFirstNameField().clear();
         getFirstNameField().sendKeys(firstName);
     }
 
+    // Input last name
     public void inputLastName(String lastName) {
         getLastNameField().clear();
         getLastNameField().sendKeys(lastName);
     }
 
+    // Input email address
     public void inputEmail(String email) {
         getEmailField().clear();
         getEmailField().sendKeys(email);
     }
 
+    // Input mobile number
     public void inputMobileNumber(String number) {
         getMobileNumberField().clear();
         getMobileNumberField().sendKeys(number);
     }
 
+    // Input current address
     public void inputCurrentAddress(String address) {
         getCurrentAddressField().clear();
         getCurrentAddressField().sendKeys(address);
     }
 
-    // Select gender by visible label text
+    // Select gender radio button by name
     public void clickOnGender(String gender) {
         for (int i = 0; i < getGenderRadioButtons().size(); i++) {
             if (getGenderRadioButtons().get(i).getText().trim().equals(gender)) {
-                JavascriptExecutor js = (JavascriptExecutor) driver;
-                js.executeScript("arguments[0].click();", getGenderRadioButtons().get(i));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getGenderRadioButtons().get(i));
+                getGenderRadioButtons().get(i).click();
                 break;
             }
         }
     }
 
-    // Open calendar and select month, year, and day
+    // Open calendar and select month, year and day
     public void selectDateOfBirth(String day, String month, String year) {
         getDateOfBirthInput().click();
 
@@ -167,56 +164,64 @@ public class PracticeFormPage {
 
         for (int i = 0; i < getCalendarDays().size(); i++) {
             if (getCalendarDays().get(i).getText().trim().equals(day)) {
-                JavascriptExecutor js = (JavascriptExecutor) driver;
-                js.executeScript("arguments[0].click();", getCalendarDays().get(i));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getCalendarDays().get(i));
+                getCalendarDays().get(i).click();
                 break;
             }
         }
     }
 
-    // Type subject name and click autocomplete suggestion
+
+    // Type subject and select from dropdown
     public void inputSubject(String subject) {
         getSubjectsInput().sendKeys(subject);
         getSubjectOption().click();
     }
 
-    // Select hobby checkbox by visible label text
+
+    // Select hobby checkbox by name
     public void clickOnHobby(String hobby) {
         for (int i = 0; i < getHobbiesCheckboxes().size(); i++) {
             if (getHobbiesCheckboxes().get(i).getText().trim().equals(hobby)) {
-                JavascriptExecutor js = (JavascriptExecutor) driver;
-                js.executeScript("arguments[0].click();", getHobbiesCheckboxes().get(i));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getHobbiesCheckboxes().get(i));
+                getHobbiesCheckboxes().get(i).click();
                 break;
             }
         }
     }
 
-    // Upload file using absolute file path
+
+    // Upload picture from path
     public void uploadPicture(String filePath) {
         getUploadPictureInput().sendKeys(filePath);
     }
 
-    // Select state and city from React dropdowns
+    // Select state from dropdown
     public void selectState(String stateName) {
         getStateDropdown().click();
         getStateInput().sendKeys(stateName);
         getStateInput().sendKeys(Keys.ENTER);
     }
 
+    // Select city from dropdown
     public void selectCity(String cityName) {
         getCityDropdown().click();
         getCityInput().sendKeys(cityName);
         getCityInput().sendKeys(Keys.ENTER);
     }
 
-    // Submit form via JavaScript click
+    // Scroll to submit button and click it
     public void clickOnSubmitButton() {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", getSubmitButton());
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", getSubmitButton());
+        getSubmitButton().click();
     }
 
-    // Return all text from confirmation modal table
+    // Get text from confirmation modal table
     public String modalTableText() {
         return getModalTableBody().getText();
     }
+
+
+
 
 }

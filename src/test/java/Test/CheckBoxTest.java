@@ -1,6 +1,7 @@
 package Test;
 
 import Base.BaseTest;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -10,6 +11,7 @@ public class CheckBoxTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
+        // Open home page and navigate to Check Box section
         driver.navigate().to("https://demoqa.com");
         removeAds();
         homepagePage.clickOnCard("Elements");
@@ -24,6 +26,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 1)
     public void userCanSelectHomeFolder() {
+        // Select Home checkbox and verify result message
         checkBoxPage.clickOnCheckBoxByName("Home");
 
         Assert.assertTrue(checkBoxPage.getResultMessage().isDisplayed());
@@ -32,6 +35,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 2)
     public void userCanSelectDesktopFolder() {
+        // Expand Home folder, select Desktop and verify result
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnCheckBoxByName("Desktop");
 
@@ -41,6 +45,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 3)
     public void userCanSelectDocumentsFolder() {
+        // Expand Home folder, select Documents and verify result
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnCheckBoxByName("Documents");
 
@@ -50,6 +55,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 4)
     public void userCanSelectWorkSpaceFolder() {
+        // Expand Home and Documents folders, then select WorkSpace
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnSwitcherByName("Documents");
         checkBoxPage.clickOnCheckBoxByName("WorkSpace");
@@ -60,6 +66,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 5)
     public void userCanSelectOfficeFolder() {
+        // Expand Home and Documents folders, then select Office
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnSwitcherByName("Documents");
         checkBoxPage.clickOnCheckBoxByName("Office");
@@ -70,6 +77,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 6)
     public void userCanSelectDownloadsFolder() {
+        // Expand Home folder, select Downloads and verify result
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnCheckBoxByName("Downloads");
 
@@ -79,15 +87,17 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 7)
     public void userCanUncheckHomeFolder() {
+        // Select Home checkbox and then uncheck it to verify result disappears
         checkBoxPage.clickOnCheckBoxByName("Home");
         Assert.assertTrue(checkBoxPage.getResultMessage().isDisplayed());
 
         checkBoxPage.clickOnCheckBoxByName("Home");
-        Assert.assertEquals(driver.findElements(org.openqa.selenium.By.id("result")).size(), 0);
+        Assert.assertEquals(driver.findElements(By.id("result")).size(), 0);
     }
 
     @Test(priority = 8)
     public void userCanSelectSingleLeafItem() {
+        // Expand folders down to WorkSpace and select only React item
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnSwitcherByName("Documents");
         checkBoxPage.clickOnSwitcherByName("WorkSpace");
@@ -100,6 +110,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 9)
     public void parentShowsIndeterminateStateWhenOneChildIsSelected() {
+        // Select one child item and verify Home checkbox shows partial selection
         checkBoxPage.clickOnSwitcherByName("Home");
         checkBoxPage.clickOnSwitcherByName("Desktop");
         checkBoxPage.clickOnCheckBoxByName("Notes");
@@ -110,6 +121,7 @@ public class CheckBoxTest extends BaseTest {
 
     @Test(priority = 10)
     public void userCanCollapseOpenedFolder() {
+        // Expand Home folder and then collapse it back
         checkBoxPage.clickOnSwitcherByName("Home");
         Assert.assertTrue(checkBoxPage.getTreeTitles().size() > 1);
 

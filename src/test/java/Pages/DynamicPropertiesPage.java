@@ -12,6 +12,7 @@ public class DynamicPropertiesPage {
         this.driver = driver;
     }
 
+    // Page elements
     public WebElement getEnableAfterButton() {
         return driver.findElement(By.id("enableAfter"));
     }
@@ -26,8 +27,11 @@ public class DynamicPropertiesPage {
 
     //-----------------------
 
+    // Click on the button after it becomes enabled
     public void clickOnEnableAfterButton() {
         getEnableAfterButton().click();
     }
+
+
 
 }

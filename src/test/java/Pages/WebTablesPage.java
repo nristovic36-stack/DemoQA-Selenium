@@ -4,7 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 
 import java.util.List;
 
@@ -16,6 +15,7 @@ public class WebTablesPage {
         this.driver = driver;
     }
 
+    // Page elements
     public WebElement getAddButton() {
         return driver.findElement(By.id("addNewRecordButton"));
     }
@@ -64,10 +64,14 @@ public class WebTablesPage {
         return driver.findElements(By.cssSelector("tbody tr"));
     }
 
+    //-----------------------
+
+    // Click on Add button to open registration form
     public void clickOnAddButton() {
         getAddButton().click();
     }
 
+    // Fill out all fields in registration form
     public void inputRegistrationForm(String firstName, String lastName, String email, String age, String salary, String department) {
         getFirstNameField().clear();
         getFirstNameField().sendKeys(firstName);
@@ -83,46 +87,53 @@ public class WebTablesPage {
         getDepartmentField().sendKeys(department);
     }
 
+    // Click on Submit button
     public void clickOnSubmitButton() {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", getSubmitButton());
+        getSubmitButton().click();
     }
 
+    // Type text into search box
     public void inputSearchBox(String text) {
         getSearchBox().click();
         getSearchBox().clear();
         getSearchBox().sendKeys(text);
     }
 
+    // Click on the first visible Delete icon
     public void clickOnDeleteButton() {
         getDeleteRecordButton().click();
     }
 
+    // Find row by user text and click Edit icon
     public void editUserByText(String userText) {
-        Actions actions = new Actions(driver);
-        for (WebElement row : getRows()) {
-            if (row.getText().contains(userText)) {
-                WebElement editBtn = row.findElement(By.cssSelector("span[title='Edit']"));
+        for (int i = 0; i < getRows().size(); i++) {
+            if (getRows().get(i).getText().contains(userText)) {
+                WebElement editBtn = getRows().get(i).findElement(By.cssSelector("span[title='Edit']"));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", editBtn);
-                actions.moveToElement(editBtn).click().perform();
+                editBtn.click();
                 break;
             }
         }
     }
 
+    // Find row by user text and click Delete icon
     public void deleteUserByText(String userText) {
-        Actions actions = new Actions(driver);
-        for (WebElement row : getRows()) {
-            if (row.getText().contains(userText)) {
-                WebElement deleteBtn = row.findElement(By.cssSelector("span[title='Delete']"));
+        for (int i = 0; i < getRows().size(); i++) {
+            if (getRows().get(i).getText().contains(userText)) {
+                WebElement deleteBtn = getRows().get(i).findElement(By.cssSelector("span[title='Delete']"));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", deleteBtn);
-                actions.moveToElement(deleteBtn).click().perform();
+                deleteBtn.click();
                 break;
             }
         }
     }
 
+    // Get all text from the table body
     public String tableText() {
         return getTableBody().getText();
     }
+
+
+
 
 }

@@ -10,18 +10,19 @@ import java.util.List;
 public class HomepagePage {
 
     WebDriver driver;
-    List<WebElement> cards;
 
     public HomepagePage(WebDriver driver) {
         this.driver = driver;
     }
 
+    // Page elements
     public List<WebElement> getCards() {
         return driver.findElements(By.className("card-body"));
     }
 
-    //---------------------------
+    //-----------------------
 
+    // Scroll to category card and click on it by name
     public void clickOnCard(String cardName) {
         for (int i = 0; i < getCards().size(); i++) {
             if (getCards().get(i).getText().trim().equals(cardName)) {
@@ -31,6 +32,9 @@ public class HomepagePage {
             }
         }
     }
+
+
+
 
 
 }

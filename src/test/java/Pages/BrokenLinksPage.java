@@ -12,6 +12,7 @@ public class BrokenLinksPage {
         this.driver = driver;
     }
 
+    // Page elements
     public WebElement getValidImage() {
         return driver.findElement(By.xpath("//p[text()='Valid image']/following-sibling::img[1]"));
     }
@@ -30,10 +31,12 @@ public class BrokenLinksPage {
 
     //-----------------------
 
+    // Click on the valid link
     public void clickOnValidLink() {
         getValidLink().click();
     }
 
+    // Click on the broken link
     public void clickOnBrokenLink() {
         getBrokenLink().click();
     }

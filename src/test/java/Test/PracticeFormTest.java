@@ -17,6 +17,7 @@ public class PracticeFormTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
+        // Open home page, navigate to Practice Form and initialize test data
         driver.navigate().to("https://demoqa.com");
         removeAds();
         homepagePage.clickOnCard("Forms");
@@ -40,6 +41,7 @@ public class PracticeFormTest extends BaseTest {
 
     @Test(priority = 1)
     public void userCanSubmitFormWithAllFieldsFilled() {
+        // Fill out all form fields including date of birth, subjects, hobbies and picture
         practiceFormPage.inputFirstName(firstName);
         practiceFormPage.inputLastName(lastName);
         practiceFormPage.inputEmail(email);
@@ -63,6 +65,7 @@ public class PracticeFormTest extends BaseTest {
         practiceFormPage.selectState(state);
         practiceFormPage.selectCity(city);
 
+        // Submit form and verify all entered data in confirmation modal
         scrollToElement(practiceFormPage.getSubmitButton());
         practiceFormPage.clickOnSubmitButton();
 
@@ -84,6 +87,7 @@ public class PracticeFormTest extends BaseTest {
 
     @Test(priority = 2)
     public void userCanSubmitFormWithOnlyMandatoryFields() {
+        // Fill only required fields, submit form and verify modal appears
         practiceFormPage.inputFirstName(firstName);
         practiceFormPage.inputLastName(lastName);
         practiceFormPage.clickOnGender(gender);
@@ -99,6 +103,7 @@ public class PracticeFormTest extends BaseTest {
 
     @Test(priority = 3)
     public void userCannotSubmitEmptyForm() {
+        // Try submitting empty form and verify confirmation modal does not open
         scrollToElement(practiceFormPage.getSubmitButton());
         practiceFormPage.clickOnSubmitButton();
 
@@ -109,6 +114,7 @@ public class PracticeFormTest extends BaseTest {
 
     @Test(priority = 4)
     public void userCannotSubmitWithShortMobileNumber() {
+        // Enter mobile number shorter than 10 digits and verify form is not submitted
         practiceFormPage.inputFirstName(firstName);
         practiceFormPage.inputLastName(lastName);
         practiceFormPage.clickOnGender(gender);
@@ -122,8 +128,10 @@ public class PracticeFormTest extends BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
+
     @Test(priority = 5)
     public void userCanSubmitFormWithFemaleGender() {
+        // Submit form with Female gender selected and verify it in modal
         practiceFormPage.inputFirstName(firstName);
         practiceFormPage.inputLastName(lastName);
         practiceFormPage.clickOnGender("Female");
@@ -137,9 +145,9 @@ public class PracticeFormTest extends BaseTest {
         Assert.assertTrue(practiceFormPage.modalTableText().contains("Female"));
     }
 
-
     @Test(priority = 6)
     public void userCanSubmitFormWithOtherGender() {
+        // Submit form with Other gender selected and verify it in modal
         practiceFormPage.inputFirstName(firstName);
         practiceFormPage.inputLastName(lastName);
         practiceFormPage.clickOnGender("Other");
@@ -151,5 +159,7 @@ public class PracticeFormTest extends BaseTest {
         wait.until(ExpectedConditions.visibilityOf(practiceFormPage.getModalTableBody()));
         Assert.assertTrue(practiceFormPage.modalTableText().contains("Other"));
     }
+
+
 
 }

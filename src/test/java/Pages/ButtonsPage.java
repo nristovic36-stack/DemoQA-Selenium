@@ -1,9 +1,9 @@
 package Pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 
 public class ButtonsPage {
 
@@ -13,6 +13,7 @@ public class ButtonsPage {
         this.driver = driver;
     }
 
+    // Page elements
     public WebElement getDoubleClickButton() {
         return driver.findElement(By.id("doubleClickBtn"));
     }
@@ -39,18 +40,23 @@ public class ButtonsPage {
 
     //-----------------------
 
+    // Perform double click on the button
     public void performDoubleClick() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));", getDoubleClickButton());
+        Actions actions = new Actions(driver);
+        actions.doubleClick(getDoubleClickButton()).perform();
     }
 
+    // Perform right click on the button
     public void performRightClick() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));", getRightClickButton());
+        Actions actions = new Actions(driver);
+        actions.contextClick(getRightClickButton()).perform();
     }
 
+    // Perform regular click on the dynamic button
     public void clickOnDynamicButton() {
         getDynamicClickButton().click();
     }
+
+
 
 }

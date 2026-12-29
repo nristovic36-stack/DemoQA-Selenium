@@ -1,4 +1,10 @@
 package Pages;
 
-public class ModalDialogsPage {
+import org.openqa.selenium.WebDriver;
+
+public class ModalDialogsPage {ov
+    public ModalDialogsPage(WebDriver driver) {
+    }
+
+
 }

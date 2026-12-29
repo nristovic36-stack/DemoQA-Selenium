@@ -1,4 +1,10 @@
 package Pages;
 
-public class FramesPage {
+import org.openqa.selenium.WebDriver;
+
+public class FramesPage {ovo
+    public FramesPage(WebDriver driver) {
+    }
+
+
 }

@@ -1,4 +1,8 @@
 package Pages;
 
-public class AlertsPage {
+import org.openqa.selenium.WebDriver;
+
+public class AlertsPage {ovo
+    public AlertsPage(WebDriver driver) {
+    }
 }

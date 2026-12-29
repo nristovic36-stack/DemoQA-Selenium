@@ -12,6 +12,7 @@ public class TextBoxTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
+        // Open home page, navigate to Text Box and initialize test data
         driver.navigate().to("https://demoqa.com");
         removeAds();
         homepagePage.clickOnCard("Elements");
@@ -32,6 +33,7 @@ public class TextBoxTest extends BaseTest {
 
     @Test(priority = 1)
     public void userCanSubmitValidTextBoxForm() {
+        // Fill out all fields, submit form and verify output box
         textBoxPage.inputFullName(fullName);
         textBoxPage.inputEmail(validEmail);
         textBoxPage.inputCurrentAddress(currentAddress);
@@ -45,11 +47,13 @@ public class TextBoxTest extends BaseTest {
 
     @Test(priority = 2)
     public void userCannotSubmitInvalidEmail() {
+        // Enter invalid email format and verify field error class is applied
         textBoxPage.inputFullName(fullName);
         textBoxPage.inputEmail(invalidEmail);
         textBoxPage.clickOnSubmitButton();
 
         Assert.assertTrue(textBoxPage.getEmailField().getAttribute("class").contains("field-error"));
     }
+
 
 }
